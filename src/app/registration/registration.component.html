@@ -1,0 +1,94 @@
+<div class="w-full flex justify-between p-5 flex-col gap-4">
+  <div class="flex flex-col gap-2 justify-between">
+    <h2 class="">Registration Form</h2>
+    <span class="">Please fill in the information below to register</span>
+  </div>
+  <div class="card flex justify-center">
+    <form class="flex flex-col gap-4" [formGroup]="registrationForm">
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          placeholder="First Name"
+          aria-label="first name"
+          formControlName="firstName"
+          appValidateOutline
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          placeholder="Last Name"
+          aria-label="last name"
+          formControlName="lastName"
+          appValidateOutline
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          placeholder="Age"
+          aria-label="age"
+          formControlName="age"
+          appValidateOutline
+          type="number"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          placeholder="Email"
+          aria-label="email"
+          formControlName="email"
+          appValidateOutline
+        />
+      </div>
+      <div class="flex flex-col gap-2">
+    <label class="font-bold">Gender <span class="text-red-500">*</span></label>
+    
+    <div class="flex flex-wrap gap-4 p-2 border border-transparent" 
+         [appValidateOutline]> @for (option of genderOptions; track option) {
+        <div class="flex align-items-center">
+          <p-radioButton 
+            [name]="'genderGroup'" 
+            [value]="option" 
+            formControlName="gender" 
+            [inputId]="option">
+          </p-radioButton>
+          <label [for]="option" class="ml-2 cursor-pointer">{{ option }}</label>
+        </div>
+      }
+    </div>
+    
+    @if (registrationForm.get('gender')?.invalid && registrationForm.get('gender')?.touched) {
+      <small class="p-error">Please select a gender.</small>
+    }
+  </div>
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          placeholder="password"
+          aria-label="password"
+          formControlName="password"
+          appValidateOutline
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          placeholder="Confirm Password"
+          aria-label="confirm password"
+          formControlName="confirmPassword"
+          appValidateOutline
+        />
+      </div>
+
+         <p-button label="Submit"
+          class="p-button p-component p-button-raised p-button-rounded"
+          [disabled]="registrationForm.invalid"/>
+          @if(message){
+              <p-message severity="success" >{{message}} </p-message>
+          }
+    </form>
+  </div>
+</div>
